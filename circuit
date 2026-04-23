@@ -1,0 +1,103 @@
+#include <iostream>
+using namespace std;
+
+// Series resistance
+double series(double r1, double r2) {
+return r1 + r2;
+}
+
+// Parallel resistance
+double parallel(double r1, double r2) {
+return 1 / ((1/r1) + (1/r2));
+}
+
+// Voltage drop in series
+void voltageDrop(double r1, double r2, double voltage) {
+double current = voltage / series(r1, r2);
+
+cout << "Voltage across R1: " << current * r1 << " V\n";
+cout << "Voltage across R2: " << current * r2 << " V\n";
+}
+
+// Current in parallel
+void currentParallel(double r1, double r2, double voltage) {
+cout << "Current through R1: " << voltage / r1 << " A\n";
+cout << "Current through R2: " << voltage / r2 << " A\n";
+}
+
+int main() {
+double r1, r2, voltage;
+int choice;
+
+// Validate menu choice
+while (true) {
+cout << "1. Series\n2. Parallel\nEnter choice: ";
+cin >> choice;
+
+if (cin.fail() || (choice != 1 && choice != 2)) {
+cin.clear();
+cin.ignore(1000, '\n');
+cout << "Invalid input. Enter 1 or 2.\n";
+}
+else {
+break;
+}
+}
+
+// Validate resistor 1
+while (true) {
+cout << "Enter resistor 1: ";
+cin >> r1;
+
+if (cin.fail() || r1 <= 0) {
+cin.clear();
+cin.ignore(1000, '\n');
+cout << "Invalid input. Enter a positive number.\n";
+}
+else {
+break;
+}
+}
+
+// Validate resistor 2
+while (true) {
+cout << "Enter resistor 2: ";
+cin >> r2;
+
+if (cin.fail() || r2 <= 0) {
+cin.clear();
+cin.ignore(1000, '\n');
+cout << "Invalid input. Enter a positive number.\n";
+}
+else {
+break;
+}
+}
+
+// Validate voltage
+while (true) {
+cout << "Enter voltage: ";
+cin >> voltage;
+
+if (cin.fail() || voltage <= 0) {
+cin.clear();
+cin.ignore(1000, '\n');
+cout << "Invalid input. Enter a positive number.\n";
+}
+else {
+break;
+}
+}
+
+if (choice == 1) {
+cout << "Total Resistance: " << series(r1, r2) << " ohms\n";
+voltageDrop(r1, r2, voltage);
+}
+
+if (choice == 2) {
+cout << "Total Resistance: " << parallel(r1, r2) << " ohms\n";
+currentParallel(r1, r2, voltage);
+}
+
+return 0;
+}
